@@ -1,3 +1,5 @@
+from urllib import response
+
 import pytest
 import sqlite3
 import os
@@ -44,3 +46,17 @@ Var olmayan bir kullanıcıyla doğrulama yapmayı test etme.
 Yanlış şifreyle doğrulama yapmayı test etme.
 Kullanıcı listesinin doğru şekilde görüntülenmesini test etme.
 """
+#-----Var olan bir kullanıcı adıyla kullanıcı eklemeye çalışmayı test etme.
+def test_add_existing_user(setup_database):
+    add_user('existing_username', 'existing@gmail.com', 'name123')
+    response = add_user('existing_username', 'existing1453@gmail.com', 'name124')
+    assert response == False, "Var olan bir kullanıcı adıyla kullanıcı eklenmemelidir."
+
+#-------Var olmayan bir kullanıcıyla doğrulama yapmayı test etme.
+def test_authenticate_noneexistent_user(setup_database):
+    assert authenticate_user("noneexistent_user", "noneexistent_password") == False
+
+#---------Başarılı kullanıcı doğrulamasını test etme
+def test_authenticate_user_success(setup_database):
+    add_user("userman", "usermanseverkisi@gmail.com","userman1453fatihmehmet")
+    assert authenticate_user("userman","userman1453fatihmehmet") == True
