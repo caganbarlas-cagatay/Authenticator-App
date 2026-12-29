@@ -44,4 +44,5 @@ pytest
 ```
 ## Yazar
 
-Kodland
+Çağan Barlas Çağatay
+
